@@ -24,9 +24,9 @@ public class MainActivity extends Activity {
 
         int size = dp(220);
         Button button = new Button(this);
-        button.setText("SIUUU");
+        button.setText("BOŽOVIĆ");
         button.setTextColor(Color.WHITE);
-        button.setTextSize(34);
+        button.setTextSize(28);
         button.setTypeface(Typeface.DEFAULT_BOLD);
         button.setAllCaps(false);
         button.setBackground(makeButtonBackground());
