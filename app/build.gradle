@@ -10,8 +10,23 @@ android {
         applicationId 'com.matejashi.igrica'
         minSdk 21
         targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        versionCode 2
+        versionName '1.1'
+    }
+
+    signingConfigs {
+        stalni {
+            storeFile file('igrica.keystore')
+            storePassword 'igrica123'
+            keyAlias 'igrica'
+            keyPassword 'igrica123'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.stalni
+        }
     }
 
     compileOptions {
