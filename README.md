@@ -1,6 +1,6 @@
 # Igrica – Siuuu
 
-Crna pozadina, crveno dugme na sredini. Pritisneš dugme – telefon vikne „Idemoo! Siuuu!".
+Crna pozadina, crveno dugme na sredini. Pritisneš dugme – čuje se navijačka grupa: „Idemo! Siuuu!".
 
 **Preuzmi APK:** https://github.com/Matejashi/Igrica/releases/latest/download/Igrica.apk
 

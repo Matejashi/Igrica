@@ -6,17 +6,14 @@ import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.StateListDrawable;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
+import android.media.MediaPlayer;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.FrameLayout;
 
-import java.util.Locale;
-
 public class MainActivity extends Activity {
 
-    private TextToSpeech tts;
-    private boolean ttsReady = false;
+    private MediaPlayer player;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,18 +37,7 @@ public class MainActivity extends Activity {
         root.addView(button, lp);
         setContentView(root);
 
-        tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS) {
-                int result = tts.setLanguage(new Locale("sr", "RS"));
-                if (result == TextToSpeech.LANG_MISSING_DATA
-                        || result == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    tts.setLanguage(Locale.getDefault());
-                }
-                tts.setPitch(1.1f);
-                tts.setSpeechRate(0.9f);
-                ttsReady = true;
-            }
-        });
+        player = MediaPlayer.create(this, R.raw.siuuu);
 
         button.setOnClickListener(v -> {
             v.animate().cancel();
@@ -61,8 +47,9 @@ public class MainActivity extends Activity {
                     .withEndAction(() -> v.animate().scaleX(1f).scaleY(1f).setDuration(250).start())
                     .start();
 
-            if (ttsReady) {
-                tts.speak("Idemoo! Siuuuuu!", TextToSpeech.QUEUE_FLUSH, null, "siuuu");
+            if (player != null) {
+                player.seekTo(0);
+                player.start();
             }
         });
     }
@@ -88,9 +75,9 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (tts != null) {
-            tts.stop();
-            tts.shutdown();
+        if (player != null) {
+            player.release();
+            player = null;
         }
         super.onDestroy();
     }
